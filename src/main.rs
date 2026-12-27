@@ -72,12 +72,17 @@ fn with(f: impl FnOnce(&mut App)) {
 fn main() -> Result<()> {
     unsafe {
         // Open again (or after an update) replaces the copy that runs; Remove only ends it.
-        while let Ok(old) = FindWindowW(CLASS, None) {
+        // A copy that runs as administrator never gets the message: five seconds, then it stays.
+        for _ in 0..100 {
+            let Ok(old) = FindWindowW(CLASS, None) else { break };
             let _ = PostMessageW(Some(old), WM_CLOSE, WPARAM(0), LPARAM(0));
             std::thread::sleep(std::time::Duration::from_millis(50));
         }
         if std::env::args().any(|a| a == "--uninstall") {
             return set_autostart(false);
+        }
+        if FindWindowW(CLASS, None).is_ok() {
+            return Ok(()); // two capsules would stand on each other
         }
         if autostart() {
             // an update moved the program
