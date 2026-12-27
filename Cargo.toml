@@ -1,0 +1,41 @@
+[package]
+name = "dockplay"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "A now-playing capsule beside the rustyfiles Dock"
+
+[dependencies]
+rf-glass = { git = "https://github.com/gelenmedya/rustyfiles", rev = "54183c4d4091ef3d1793d2773fc83a796d88e49b" }
+serde_json = "1"
+windows-numerics = "0.3"
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Media_Control",
+    "Storage_Streams",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectComposition",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+lto = "thin"
+panic = "abort"
+strip = true
